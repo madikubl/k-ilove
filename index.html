@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โลกน่ารักของเรา 💖</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Kanit', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffd1dc, #ffb6c1, #ff9aa2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #8b0000;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(219, 112, 147, 0.5);
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 28px;
+            opacity: 0.3;
+            animation: float 8s infinite ease-in-out;
+            z-index: 0;
+        }
+        
+        h1 {
+            color: #ff6b8b;
+            margin-bottom: 20px;
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .couple-names {
+            font-size: 2rem;
+            margin: 20px 0;
+            color: #d81b60;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b8b, #ff4757);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 10px;
+            border-radius: 15px;
+            animation: pulse 3s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .counter {
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin: 25px 0;
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .counter::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+            animation: rotate 15s linear infinite;
+        }
+        
+        .real-time-counter {
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+        
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        button {
+            background: linear-gradient(to bottom, #ff6b8b, #ff4757);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 15px rgba(255, 105, 180, 0.4);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.6);
+        }
+        
+        button:active {
+            transform: translateY(2px);
+        }
+        
+        button::after {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 80%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        button:hover::after {
+            opacity: 1;
+        }
+        
+        .message-box {
+            background-color: #fff8f8;
+            border: 3px dashed #ffb6c1;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 30px 0;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+            box-shadow: inset 0 0 15px rgba(255, 182, 193, 0.3);
+            transition: all 0.5s;
+        }
+        
+        .message-box:hover {
+            transform: rotate(1deg) scale(1.02);
+        }
+        
+        .message-box::before {
+            content: "💌";
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 2rem;
+            background: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 20px;
+            border-radius: 20px;
+            border: 3px solid #ffb6c1;
+            margin: 20px 0;
+            font-size: 1.1rem;
+            resize: none;
+            background: #fff8f8;
+            box-shadow: inset 0 0 10px rgba(255, 182, 193, 0.3);
+            transition: all 0.3s;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #ff6b8b;
+            box-shadow: 0 0 15px rgba(255, 107, 139, 0.5);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        #hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .love-heart {
+            position: absolute;
+            font-size: 28px;
+            color: #ff6b8b;
+            animation: heart-float 5s ease-in forwards;
+        }
+        
+        /* Gallery */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .gallery-item {
+            width: 90px;
+            height: 90px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            border: 3px solid #ffb6c1;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.15) rotate(5deg);
+            z-index: 2;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.2);
+        }
+        
+        .gallery-item::after {
+            content: "❤️";
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        
+        .gallery-item:hover::after {
+            opacity: 1;
+            bottom: -10px;
+            right: -10px;
+        }
+        
+        /* Quiz */
+        .quiz-section {
+            background: #fff0f5;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 25px;
+            box-shadow: inset 0 0 15px rgba(255, 182, 193, 0.3);
+        }
+        
+        .quiz-question {
+            margin: 15px 0;
+            font-size: 1.3rem;
+            color: #d81b60;
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        .quiz-option {
+            background: #ffccd5;
+            padding: 12px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            flex: 1;
+            min-width: 120px;
+            max-width: 200px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .quiz-option:hover {
+            background: #ffb3c1;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .quiz-result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 15px;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s;
+        }
+        
+        /* Memory Box */
+        .memory-box {
+            background: #fff0f5;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 25px 0;
+            box-shadow: inset 0 0 15px rgba(255, 182, 193, 0.3);
+        }
+        
+        .memory-title {
+            color: #d81b60;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .memory-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            min-height: 100px;
+            transition: all 0.5s;
+        }
+        
+        .memory-text:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Footer */
+        footer {
+            margin-top: 20px;
+            color: #8b0000;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Animation Keyframes */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(5deg); }
+            50% { transform: translateY(0px) rotate(0deg); }
+            75% { transform: translateY(-10px) rotate(-5deg); }
+        }
+        
+        @keyframes heart-float {
+            0% { 
+                transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            70% { 
+                opacity: 0.8;
+            }
+            100% { 
+                transform: translateY(-150px) translateX(var(--x-end)) rotate(360deg) scale(0.2);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Background elements */
+        .bg-element {
+            position: fixed;
+            z-index: 0;
+            opacity: 0.1;
+        }
+        
+        .bg-heart {
+            font-size: 150px;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .bg-heart:nth-child(1) { top: 10%; left: 5%; }
+        .bg-heart:nth-child(2) { top: 20%; right: 10%; animation-delay: -2s; }
+        .bg-heart:nth-child(3) { bottom: 15%; left: 15%; animation-delay: -4s; }
+        .bg-heart:nth-child(4) { bottom: 25%; right: 5%; animation-delay: -6s; }
+        
+        /* Responsive */
+        @media (max-width: 500px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .couple-names {
+                font-size: 1.6rem;
+            }
+            
+            button {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+            
+            .gallery-item {
+                width: 70px;
+                height: 70px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background elements -->
+    <div class="bg-element bg-heart">💖</div>
+    <div class="bg-element bg-heart">💝</div>
+    <div class="bg-element bg-heart">💘</div>
+    <div class="bg-element bg-heart">💗</div>
+    
+    <div id="hearts-container"></div>
+    
+    <div class="container">
+        <!-- Hearts background -->
+        <div class="heart" style="top: 5%; left: 15%;">💖</div>
+        <div class="heart" style="top: 85%; left: 75%;">💝</div>
+        <div class="heart" style="top: 45%; left: 85%;">💘</div>
+        <div class="heart" style="top: 65%; left: 5%;">💗</div>
+        
+        <h1>โลกน่ารักของเรา</h1>
+        
+        <div class="couple-names">
+            <span id="name1">น้ำ</span> 💑 <span id="name2">ฟ้า</span>
+        </div>
+        
+        <div class="counter">
+            <h2>❤️ เราคบกันแล้ว ❤️</h2>
+            <p id="days-counter">0 วัน</p>
+            <p class="real-time-counter" id="time-counter">0 ชั่วโมง 0 นาที 0 วินาที</p>
+        </div>
+        
+        <div class="btn-group">
+            <button id="sweetBtn"><i class="fas fa-heart"></i> สุ่มคำหวานๆ</button>
+            <button id="memoryBtn"><i class="fas fa-envelope"></i> เขียนความในใจ</button>
+            <button id="quizBtn"><i class="fas fa-pencil-alt"></i> แบบทดสอบ</button>
+        </div>
+        
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://i.ibb.co/q3xNKFx2/image.jpg">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.ibb.co/7x0ky6YF/image.jpg" alt="Memory 2">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.ibb.co/JR9bcDXk/image.jpg" alt="Memory 3">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.ibb.co/8gSQPZLm/image.jpg" alt="Memory 4">
+            </div>
+        </div>
+        
+        <div class="message-box" id="messageBox">
+            ยินดีต้อนรับเข้าสู่โลกน่ารักของเรา! 💕<br>เริ่มเล่นกันเลย!
+        </div>
+        
+        <div id="memorySection" class="hidden">
+            <textarea id="memoryInput" placeholder="เขียนความในใจถึงกันที่นี่..."></textarea>
+            <div class="btn-group">
+                <button id="saveMemory"><i class="fas fa-paper-plane"></i> ส่งความในใจ</button>
+                <button id="cancelMemory"><i class="fas fa-times"></i> ยกเลิก</button>
+            </div>
+        </div>
+        
+        <div id="quizSection" class="quiz-section hidden">
+            <h3><i class="fas fa-star"></i> แบบทดสอบความรัก <i class="fas fa-star"></i></h3>
+            <p class="quiz-question" id="quizQuestion">ถ้าวันนี้เป็นวันสุดท้ายของโลก อยากทำอะไรกับแฟนมากที่สุด?</p>
+            <div class="quiz-options" id="quizOptions">
+                <div class="quiz-option" data-points="1">กอดกันให้นานที่สุด</div>
+                <div class="quiz-option" data-points="2">ไปกินอาหารที่ชอบ</div>
+                <div class="quiz-option" data-points="3">ไปเที่ยวที่ที่ฝันไว้</div>
+                <div class="quiz-option" data-points="4">อยู่บ้านดูหนังด้วยกัน</div>
+            </div>
+            <div class="quiz-result" id="quizResult">เลือกคำตอบเพื่อดูผลลัพธ์</div>
+        </div>
+        
+        <div class="memory-box">
+            <div class="memory-title"><i class="fas fa-book"></i> ความทรงจำของเรา</div>
+            <div class="memory-text" id="memoryText">ยังไม่มีข้อความ... กดปุ่ม "เขียนความในใจ" เพื่อเพิ่มข้อความแรก!</div>
+        </div>
+        
+        <footer>
+            สร้างด้วยความรัก 💖 | วันนี้: <span id="currentDate"></span>
+        </footer>
+    </div>
+
+    <script>
+        // ตั้งค่าชื่อคู่รัก (แก้ไขเป็นชื่อจริง)
+        document.getElementById('name1').textContent = 'ก้อง';
+        document.getElementById('name2').textContent = 'แพร';
+        
+        // ตั้งค่าวันที่เริ่มคบ (รูปแบบ ปี/เดือน/วัน)
+        const startDate = new Date('2025-07-05');
+        
+        // ตั้งค่าวันที่ปัจจุบันใน footer
+        const now = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('currentDate').textContent = now.toLocaleDateString('th-TH', options);
+        
+        // คำนวณวันที่คบกัน
+        function updateCounter() {
+            const today = new Date();
+            const diffTime = today - startDate;
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            document.getElementById('days-counter').textContent = `${diffDays} วัน`;
+            
+            // คำนวณเวลาแบบ real-time
+            const diffHours = Math.floor((diffTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const diffMinutes = Math.floor((diffTime % (1000 * 60 * 60)) / (1000 * 60));
+            const diffSeconds = Math.floor((diffTime % (1000 * 60)) / 1000);
+            
+            document.getElementById('time-counter').textContent = 
+                `${diffHours} ชั่วโมง ${diffMinutes} นาที ${diffSeconds} วินาที`;
+        }
+        
+        // ข้อความหวานๆ
+        const sweetMessages = [
+            "รู้มั้ย... ทุกๆ วันที่มีเธอคือวันดีๆ ของเค้า",
+            "แค่ได้อยู่กับอ้วนเค้าก็มีความสุขแล้ว",
+            "อ้วนคือความฝันที่สวยงามที่สุดของเค้า",
+            "ไม่ว่าเวลาเปลี่ยนไปแค่ไหน... ความรู้สึกนี้จะไม่เปลี่ยน",
+            "ขอเดินเคียงข้างเธอไปตลอดนะ",
+            "เธอทำให้ทุกวันธรรมดากลายเป็นวันพิเศษ",
+            "รักอ้วนมากกว่าวันวานแต่ไม่เท่าพรุ่งนี้นะ",
+            "เธอคือเหตุผลที่ทำให้เค้ายิ้มได้ทั้งวัน",
+            "ไม่ว่าจะเกิดอะไรขึ้น... เราจะผ่านมันไปด้วยกัน",
+            "ขอบคุณที่เข้ามาเติมเต็มชีวิตของเค้า",
+            "แค่ได้อยู่ใกล้ๆ อ้วนก็อบอุ่นหัวใจแล้ว",
+            "อ้วนคือคนที่ทำให้เค้า/เค้าเชื่อในความรักอีกครั้ง",
+            "อยากใช้เวลาทุกนาทีของชีวิตข้างๆ อ้วน",
+            "ไม่ว่าจะมองไปทางไหน... ก็เห็นแต่ความสุขเมื่อมีเธอ"
+        ];
+        
+        // สุ่มคำหวาน
+        document.getElementById('sweetBtn').addEventListener('click', function() {
+            const randomIndex = Math.floor(Math.random() * sweetMessages.length);
+            document.getElementById('messageBox').textContent = sweetMessages[randomIndex];
+            createHearts(25);
+        });
+        
+        // แสดงส่วนเขียนความทรงจำ
+        document.getElementById('memoryBtn').addEventListener('click', function() {
+            document.getElementById('memorySection').classList.remove('hidden');
+            document.getElementById('quizSection').classList.add('hidden');
+            document.getElementById('messageBox').innerHTML = 'เขียนข้อความถึงกันเลย...';
+            document.getElementById('memoryInput').focus();
+        });
+        
+        // ยกเลิกเขียนความทรงจำ
+        document.getElementById('cancelMemory').addEventListener('click', function() {
+            document.getElementById('memorySection').classList.add('hidden');
+            document.getElementById('memoryInput').value = '';
+            document.getElementById('messageBox').innerHTML = 'ยินดีต้อนรับเข้าสู่โลกน่ารักของเรา! 💕<br>เริ่มเล่นกันเลย!';
+        });
+        
+        // บันทึกความทรงจำ
+        document.getElementById('saveMemory').addEventListener('click', function() {
+            const memory = document.getElementById('memoryInput').value;
+            if (memory.trim() !== '') {
+                document.getElementById('memoryText').textContent = memory;
+                document.getElementById('memoryInput').value = '';
+                document.getElementById('memorySection').classList.add('hidden');
+                createHearts(30);
+                
+                // แสดงข้อความยืนยัน
+                document.getElementById('messageBox').innerHTML = 
+                    `<span style="color:#ff6b8b;font-weight:bold;"><i class="fas fa-heart"></i> บันทึกความทรงจำสำเร็จ!</span>`;
+            }
+        });
+        
+        // แสดงแบบทดสอบ
+        document.getElementById('quizBtn').addEventListener('click', function() {
+            document.getElementById('quizSection').classList.remove('hidden');
+            document.getElementById('memorySection').classList.add('hidden');
+            document.getElementById('quizResult').textContent = 'เลือกคำตอบเพื่อดูผลลัพธ์';
+            document.getElementById('messageBox').innerHTML = 'ลองทำแบบทดสอบความรักดูสิ! 💖';
+        });
+        
+        // แบบทดสอบความรัก
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const points = this.getAttribute('data-points');
+                let result = "";
+                
+                if (points === "1") {
+                    result = "น่ารักกกกกกก เค้าชอบกอดอ้วนที่สุดเลยยย 💖";
+                } else if (points === "2") {
+                    result = "กินจนเป็นหมูแล้วมั้ยล่ะถ้าขนาดนี้ 🍽️";
+                } else if (points === "3") {
+                    result = "กว่าจะไปถึงคงไม่ทันแล้วแหละ ✈️";
+                } else {
+                    result = "ดีเลยได้ไม่ต้องไปไหนอยู่บ้านกอดกันนนน 🏡";
+                }
+                
+                document.getElementById('quizResult').innerHTML = `<i class="fas fa-star"></i> ${result} <i class="fas fa-star"></i>`;
+                createHearts(15);
+            });
+        });
+        
+        // สร้างหัวใจลอย
+        function createHearts(count) {
+            const container = document.getElementById('hearts-container');
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('love-heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.setProperty('--x-end', (Math.random() * 100 - 50) + 'px');
+                
+                // สุ่มขนาดหัวใจ
+                const size = 0.5 + Math.random() * 1.5;
+                heart.style.fontSize = (28 * size) + 'px';
+                
+                // สุ่มสีหัวใจ
+                const colors = ['#ff6b8b', '#ff4757', '#d81b60', '#ff1493'];
+                heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                
+                container.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }
+        }
+        
+        // อัพเดทตัวนับวัน
+        updateCounter();
+        setInterval(updateCounter, 1000); // อัพเดททุกวินาที
+        
+        // สร้างหัวใจลอยแบบสุ่ม
+        setInterval(() => {
+            if (Math.random() > 0.7) {
+                createHearts(1);
+            }
+        }, 3000);
+        
+        // เพิ่มลูกเล่นให้ปุ่มเมื่อโฮเวอร์
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                createHearts(3);
+            });
+        });
+        
+        // เอฟเฟกต์เมื่อโหลดหน้าเว็บ
+        setTimeout(() => {
+            createHearts(20);
+        }, 1000);
+		// คำทำนายความรักแบบสุ่ม
+function setupLovePrediction() {
+    // สร้าง element ถ้ายังไม่มี
+    if (!document.getElementById('predictionBtn')) {
+        const predictionBtn = document.createElement('button');
+        predictionBtn.id = 'predictionBtn';
+        predictionBtn.innerHTML = '<i class="fas fa-crystal-ball"></i> คำทำนาย';
+        predictionBtn.addEventListener('click', showLovePrediction);
+        document.querySelector('.btn-group').appendChild(predictionBtn);
+    }
+}
+
+function showLovePrediction() {
+    const predictions = [
+        "วันนี้จะเป็นวันที่โชคดีสำหรับความรักของคุณ! 💖",
+        "เตรียมพบกับเซอร์ไพรส์ดีๆ จากคนรักเร็วๆ นี้! 🎁",
+        "ความรักของคุณจะแน่นแฟ้นยิ่งขึ้นในไม่ช้า! 💪",
+        "วันนี้เป็นวันที่เหมาะสำหรับการสารภาพรัก! 💌",
+        "คุณและคนรักจะได้ไปเที่ยวด้วยกันเร็วๆ นี้! ✈️",
+        "เตรียมพบกับช่วงเวลาที่โรแมนติกที่สุดในชีวิต! 🌹",
+        "ความสัมพันธ์ของคุณจะก้าวไปสู่ขั้นต่อไป! 💍",
+        "วันนี้เป็นวันที่เหมาะสำหรับการพูดคุยเรื่องอนาคตร่วมกัน! 🗓️"
+    ];
+
+    const randomPrediction = predictions[Math.floor(Math.random() * predictions.length)];
+
+    document.getElementById('messageBox').innerHTML = `
+        <div style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 10px;">🔮</div>
+            <div style="font-size: 1.3rem; color: #d81b60; font-weight: bold;">คำทำนายความรัก</div>
+            <div style="margin-top: 10px;">${randomPrediction}</div>
+        </div>
+    `;
+
+    createHearts(20);
+}
+
+// เรียกใช้ฟังก์ชัน
+setupLovePrediction();
+    </script>
+</body>
+</html>
